@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'uz.ulugbek.osmon'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "uz.ulugbek.osmon"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    signingConfigs {
+        sabit {
+            storeFile file("ulugbek.keystore")
+            storePassword "ulugbek123"
+            keyAlias "ulugbek"
+            keyPassword "ulugbek123"
+        }
+    }
+
+    buildTypes {
+        debug { signingConfig signingConfigs.sabit }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.sabit
+        }
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

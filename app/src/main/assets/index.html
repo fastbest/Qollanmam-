@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ULUGBEK</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#000;color:#fff;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+  #cam{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:#05070f}
+  #sky{position:fixed;inset:0;width:100%;height:100%}
+  .bar{position:fixed;left:0;right:0;display:flex;align-items:center;gap:8px;padding:10px 12px;z-index:5}
+  #top{top:0;background:linear-gradient(#000a,#0000)}
+  #brand{font-weight:800;letter-spacing:3px;font-size:16px;color:#ffd76a}
+  #status{flex:1;font-size:11px;opacity:.8;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .btn{background:#ffffff1f;border:1px solid #ffffff33;color:#fff;border-radius:22px;height:40px;min-width:40px;
+    padding:0 12px;font-size:15px;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+  .btn:active{background:#ffffff40}
+  #bottom{bottom:0;justify-content:center;padding-bottom:max(14px,env(safe-area-inset-bottom));background:linear-gradient(#0000,#000a)}
+  #focus{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:5;background:#0b1020cc;border:1px solid #ffd76a55;
+    border-radius:14px;padding:8px 14px;font-size:14px;display:none;text-align:center;min-width:160px}
+  #focus b{color:#ffd76a;font-size:16px}
+  .panel{position:fixed;left:0;right:0;bottom:0;max-height:72%;overflow:auto;background:#0b1020f2;border-top:1px solid #ffd76a55;
+    border-radius:18px 18px 0 0;z-index:10;padding:16px 16px 28px;display:none}
+  .panel h3{margin:0 0 12px;color:#ffd76a;font-size:17px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;font-size:14px}
+  .row input[type=range]{flex:1}
+  .hint{font-size:12px;opacity:.7;line-height:1.4}
+  .list button{display:flex;width:100%;align-items:center;gap:10px;background:none;border:0;border-bottom:1px solid #ffffff14;
+    color:#fff;padding:11px 4px;font-size:15px;text-align:left}
+  .dot{width:14px;height:14px;border-radius:50%;flex:none}
+  .sub{margin-left:auto;font-size:12px;opacity:.6}
+  .close{position:absolute;right:12px;top:10px}
+  .seg{display:flex;gap:6px}.seg .btn{height:32px;font-size:13px}.seg .on{background:#ffd76a;color:#000}
+  #toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:#000c;border-radius:12px;padding:8px 14px;
+    font-size:13px;z-index:20;display:none;max-width:86%;text-align:center}
+</style>
+</head>
+<body>
+<video id="cam" autoplay playsinline muted></video>
+<canvas id="sky"></canvas>
+
+<div id="top" class="bar">
+  <div id="brand">ULUGBEK</div>
+  <div id="status"></div>
+</div>
+
+<div id="focus"></div>
+<div id="toast"></div>
+
+<div id="bottom" class="bar">
+  <button class="btn" id="bFind">🔍 <span data-t="find"></span></button>
+  <button class="btn" id="bSet">⚙️ <span data-t="settings"></span></button>
+</div>
+
+<div class="panel" id="pFind">
+  <button class="btn close" data-close>✕</button>
+  <h3 data-t="find"></h3>
+  <div class="list" id="findList"></div>
+</div>
+
+<div class="panel" id="pSet">
+  <button class="btn close" data-close>✕</button>
+  <h3 data-t="settings"></h3>
+  <div class="row"><span data-t="lang"></span>
+    <div class="seg"><button class="btn" data-lang="tr">Türkçe</button><button class="btn" data-lang="uz">O'zbek</button></div></div>
+  <div class="row"><span data-t="lines"></span><input type="checkbox" id="cLines"></div>
+  <div class="row"><span data-t="below"></span><input type="checkbox" id="cBelow"></div>
+  <div class="row"><span data-t="zoom"></span><input type="range" id="rZoom" min="60" max="160" step="1"><span id="vZoom"></span></div>
+  <div class="row"><span data-t="north"></span><input type="range" id="rAz" min="-30" max="30" step="0.5"><span id="vAz"></span></div>
+  <div class="row"><button class="btn" id="bReset" data-t="reset"></button></div>
+  <p class="hint" data-t="hint"></p>
+  <p class="hint" id="info"></p>
+</div>
+
+<script src="stars.js"></script>
+<script src="astro.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
