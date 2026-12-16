@@ -2,7 +2,7 @@ name: APK derle
 
 on:
   push:
-    branches: [ main ]
+    branches: [ ulugbek ]
   workflow_dispatch:
 
 permissions:
@@ -31,7 +31,9 @@ jobs:
       - name: Sürüm yayınla
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}
+          tag_name: ulugbek-v1.0.${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          make_latest: false
           name: ULUGBEK v1.0.${{ github.run_number }}
           body: Telefona indirip kurun (ULUGBEK.apk)
           files: ULUGBEK.apk
